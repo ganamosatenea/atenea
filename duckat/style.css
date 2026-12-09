@@ -14,15 +14,15 @@
   --text-shadow:#1a0c14;
 
   /* Destellos de los rifles (en % de la imagen de los rifles) */
-  --flash-1-x:31.7%;
-  --flash-1-y:13.3%;
-  --flash-2-x:50%;
-  --flash-2-y:6.7%;
-  --flash-3-x:68.3%;
-  --flash-3-y:13.3%;
+  --flash-1-x:28.6%;
+  --flash-1-y:7.5%;
+  --flash-2-x:49%;
+  --flash-2-y:4.5%;
+  --flash-3-x:71.4%;
+  --flash-3-y:7.5%;
   --flash-size:50px;
 
-  --rifle-w:min(760px, 100vw);
+  --rifle-w:min(540px, 70vw);   /* tamaño de los rifles (más chico = estorban menos) */
 }
 
 *{ box-sizing:border-box; }
@@ -460,7 +460,7 @@ h1{ margin:0; line-height:0; }
   position:absolute;
   left:50%;
   width:var(--rifle-w);
-  bottom:calc(var(--rifle-w) * -0.11);
+  bottom:calc(var(--rifle-w) * -0.22);
   transform:translateX(-50%);
   z-index:30;
   pointer-events:none;
@@ -707,7 +707,7 @@ h1{ margin:0; line-height:0; }
   .duck-wrapper{ width:60px; height:68px; }
   .bush{ width:90px; height:80px; }
 
-  :root{ --rifle-w:118vw; --flash-size:40px; }
+  :root{ --rifle-w:84vw; --flash-size:34px; }
 
   #bonus-popup{
     top:38%;
