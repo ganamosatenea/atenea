@@ -236,3 +236,6 @@ body {
   animation: gFall linear forwards;
 }
 @keyframes gFall { to { transform: translateY(110vh) rotate(720deg); opacity: .6; } }
+
+/* Premios con texto largo (cash back, fichas gratis) */
+.g-prize.long { font-size: clamp(22px, 7vw, 30px); }

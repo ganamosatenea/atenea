@@ -1,6 +1,14 @@
 // ===================== ATENEA · ELEGÍ EL COFRE =====================
 // ================= DIFICULTAD: probabilidad de cada premio (suman 100) =================
-const PREMIOS = { 50: 35, 100: 40, 150: 22, 200: 3 };
+const PREMIOS = {
+  50: 28,      // bono 50%
+  100: 30,     // bono 100%
+  150: 17,     // bono 150%
+  200: 3,      // bono 200%
+  cb5: 12,     // cash back 5%
+  cb15: 5,     // cash back 15%
+  f1000: 5     // 1.000 fichas gratis
+};
 // =====================================================================================
 
 const box = document.getElementById('chests');
@@ -12,13 +20,13 @@ function open(i, prizes, animate) {
   const mine = chests[i];
   mine.classList.add('mine');
   const show = () => {
-    mine.querySelector('.label').textContent = prizes[i] + '%';
+    mine.querySelector('.label').textContent = G.premioCorto(prizes[i]);
     mine.classList.add('open');
     // Después se abren los demás para ver qué tenían
     setTimeout(() => {
       chests.forEach((c, j) => {
         if (j === i) return;
-        c.querySelector('.label').textContent = prizes[j] + '%';
+        c.querySelector('.label').textContent = G.premioCorto(prizes[j]);
         c.classList.add('open', 'other');
       });
     }, animate ? 900 : 0);
@@ -42,7 +50,7 @@ chests.forEach((c, i) => c.addEventListener('click', () => {
 G.setup({
   key: 'ateneaCofresJugada',
   title: 'Elegí el Cofre',
-  howTo: 'Hay 5 cofres y cada uno guarda un bono. Elegí uno: lo que tenga adentro es tu premio.',
+  howTo: 'Hay 6 cofres y cada uno guarda un premio: bonos, cash back o fichas gratis. Elegí uno: lo que tenga adentro es tu premio.',
   scoreLabel: 'Elegiste',
   onReady() { box.classList.remove('locked'); },
   finishFromSaved(p) { return { bonus: p.bonus, score: 'Cofre ' + (p.chosen + 1), extra: { chosen: p.chosen, prizes: p.prizes } }; },

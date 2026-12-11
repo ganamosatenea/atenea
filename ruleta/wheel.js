@@ -96,7 +96,8 @@ document.addEventListener("DOMContentLoaded", () => {
       "200% BONO DOBLE",   // Indice 4
       "OTRO INTENTO",      // Indice 5
       "150% BONO DOBLE",   // Indice 6
-      "1500 FICHAS"        // Indice 7
+      "1500 FICHAS",       // Indice 7
+      "CASH BACK 10%"      // Indice 8 (nuevo)
   ];
 
   // --- CONFIGURACIÓN DE PROBABILIDAD (Suman 100 idealmente) ---
@@ -107,15 +108,16 @@ document.addEventListener("DOMContentLoaded", () => {
       15,  // 2. PREMIO SORPRESA (15%)
       35,  // 3. 100% BONO DOBLE (35% - el más común)
       3,   // 4. 200% BONO DOBLE (3% - difícil)
-      30,  // 5. OTRO INTENTO (30%)
+      20,  // 5. OTRO INTENTO (20%)
       12,  // 6. 150% BONO DOBLE (12%)
-      2    // 7. 1500 FICHAS (2%)
+      2,   // 7. 1500 FICHAS (2%)
+      10   // 8. CASH BACK 10% (10%)
   ];
   // -----------------------------------------------------------
 
-  const emojis = ["\uD83C\uDF1F", "\uD83C\uDFB0", "\uD83C\uDF81", "\u26A1", "\uD83D\uDD25", "\uD83D\uDC40", "\u2728", "\uD83D\uDCB0"];
+  const emojis = ["\uD83C\uDF1F", "\uD83C\uDFB0", "\uD83C\uDF81", "\u26A1", "\uD83D\uDD25", "\uD83D\uDC40", "\u2728", "\uD83D\uDCB0", "\uD83D\uDCB8"];
   // Gajos violeta Atenea (alternando claro / oscuro)
-  const orangeTones = ['#f5941e', '#4a2440', '#e8731c', '#3a1a33', '#ff9f3a', '#4a2440', '#d96a14', '#2a1426'];
+  const orangeTones = ['#f5941e', '#4a2440', '#e8731c', '#3a1a33', '#ff9f3a', '#4a2440', '#d96a14', '#2a1426', '#e5b94e'];
 
   let lightsOn = true;
   let isSpinning = false;

@@ -26,8 +26,9 @@ const G = (() => {
     const entries = Object.entries(weights);
     const total = entries.reduce((s, [, w]) => s + w, 0);
     let r = Math.random() * total;
-    for (const [k, w] of entries) { r -= w; if (r < 0) return Number(k); }
-    return Number(entries[entries.length - 1][0]);
+    const val = (k) => (isNaN(k) ? k : Number(k));   // bonos = número; otros premios = texto (cb5, f500...)
+    for (const [k, w] of entries) { r -= w; if (r < 0) return val(k); }
+    return val(entries[entries.length - 1][0]);
   }
 
   function injectOverlays() {
@@ -65,10 +66,23 @@ const G = (() => {
     document.body.appendChild(wrap);
   }
 
+  // Texto del premio: 100 -> "BONO DEL 100%", "cb10" -> "CASH BACK DEL 10%", "f500" -> "500 FICHAS GRATIS"
+  function premioTexto(v) {
+    if (typeof v === 'string' && v.startsWith('cb')) return 'CASH BACK DEL ' + v.slice(2) + '%';
+    if (typeof v === 'string' && v.startsWith('f')) return Number(v.slice(1)).toLocaleString('es-AR') + ' FICHAS GRATIS';
+    return 'BONO DEL ' + v + '%';
+  }
+  function premioCorto(v) {
+    if (typeof v === 'string' && v.startsWith('cb')) return 'Cash back ' + v.slice(2) + '%';
+    if (typeof v === 'string' && v.startsWith('f')) return Number(v.slice(1)).toLocaleString('es-AR') + ' fichas';
+    return v + '%';
+  }
+
   function showFinal(p) {
     const titles = { 200: '¡INCREÍBLE!', 150: '¡Muy bien!', 100: '¡Bien ahí!', 50: '¡Ganaste!' };
     $('g-final-title').textContent = p.title || titles[p.bonus] || '¡Ganaste!';
-    $('g-final-prize').textContent = 'BONO DEL ' + p.bonus + '%';
+    $('g-final-prize').textContent = premioTexto(p.bonus);
+    $('g-final-prize').classList.toggle('long', premioTexto(p.bonus).length > 14);
     $('g-t-user').textContent = p.name || '-';
     $('g-t-date').textContent = fecha(p.at);
     $('g-t-time').textContent = hora(p.at);
@@ -144,5 +158,5 @@ const G = (() => {
     input.addEventListener('input', () => { $('g-error').style.display = 'none'; });
   }
 
-  return { setup, save, load, pick, finish, toast, confetti, get name() { return playerName; } };
+  return { setup, save, load, pick, finish, toast, confetti, premioTexto, premioCorto, get name() { return playerName; } };
 })();

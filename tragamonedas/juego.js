@@ -1,11 +1,20 @@
 // ===================== ATENEA · TRAGAMONEDAS =====================
 // ================= DIFICULTAD: probabilidad de cada premio (suman 100) =================
-const PREMIOS = { 50: 35, 100: 40, 150: 22, 200: 3 };
-// 3 guerreras = 200% · 3 diamantes = 150% · 3 bolsas = 100% · otra combinación = 50%
+const PREMIOS = {
+  50: 30,      // bono 50% (cualquier combinación sin premio especial)
+  100: 30,     // bono 100%  · 3 bolsas 💰
+  150: 17,     // bono 150%  · 3 diamantes 💎
+  200: 3,      // bono 200%  · 3 guerreras
+  cb5: 10,     // cash back 5%   · 3 tréboles 🍀
+  cb10: 5,     // cash back 10%  · 3 billetes 💸
+  f500: 5      // 500 fichas gratis · 3 fichas 🪙
+};
+// 3 guerreras = 200% · 3 diamantes = 150% · 3 bolsas = 100% · 3 billetes = cash back 10%
+// 3 tréboles = cash back 5% · 3 fichas = 500 fichas gratis · otra combinación = 50%
 // =====================================================================================
 
-const SYMBOLS = ['dog', '💎', '💰', '🔱', '🎁', '⭐'];
-const TRIPLE = { 200: 'dog', 150: '💎', 100: '💰' };
+const SYMBOLS = ['dog', '💎', '💰', '💸', '🍀', '🪙', '🔱', '🎁', '⭐'];
+const TRIPLE = { 200: 'dog', 150: '💎', 100: '💰', cb10: '💸', cb5: '🍀', f500: '🪙' };
 const reelsEl = document.getElementById('reels');
 const strips = [...document.querySelectorAll('.strip')];
 const spinBtn = document.getElementById('spin');
@@ -64,7 +73,7 @@ function spin() {
   setTimeout(() => {
     const triple = line[0] === line[1] && line[1] === line[2];
     if (triple) reelsEl.classList.add('win');
-    hint.textContent = bonus >= 200 ? '¡TRES GUERRERAS! 🔱🔱🔱' : triple ? '¡Tres iguales!' : '¡Premio de 50%!';
+    hint.textContent = bonus === 200 ? '¡TRES GUERRERAS! 🔱🔱🔱' : triple ? '¡Tres iguales! ' + G.premioCorto(bonus) : '¡Premio de 50%!';
     G.finish({ bonus, score: triple ? 'Tres iguales' : 'Combinación', delay: 900, extra: { line } });
   }, total);
 }
@@ -75,7 +84,7 @@ showStatic([rnd(SYMBOLS), rnd(SYMBOLS), rnd(SYMBOLS)]);
 G.setup({
   key: 'ateneaTragamonedasJugada',
   title: 'Tragamonedas',
-  howTo: 'Tenés una tirada por día. Tres guerreras dan 200%, tres diamantes 150%, tres bolsas 100% y cualquier otra combinación 50%.',
+  howTo: 'Tenés una tirada por día. Tres guerreras dan 200%, tres diamantes 150%, tres bolsas 100%, tres billetes cash back 10%, tres tréboles cash back 5%, tres fichas 500 fichas gratis y cualquier otra combinación 50%.',
   scoreLabel: 'Tirada',
   onReady() { spinBtn.disabled = false; hint.textContent = 'Tocá ¡GIRAR! para tirar'; },
   finishFromSaved(p) {
